@@ -1,0 +1,31 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		D1E7D2140000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = D1E7D2140000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = D1E7D2140000000000000005; productRefGroup = D1E7D2140000000000000007; projectDirPath = ""; projectRoot = ""; targets = (D1E7D2140000000000000008);};
+		D1E7D2140000000000000002 = {isa = XCConfigurationList; buildConfigurations = (D1E7D2140000000000000003, D1E7D2140000000000000004); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		D1E7D2140000000000000003 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug;};
+		D1E7D2140000000000000004 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES;}; name = Release;};
+		D1E7D2140000000000000005 = {isa = PBXGroup; children = (D1E7D2140000000000000006, D1E7D2140000000000000007); sourceTree = "<group>";};
+		D1E7D2140000000000000006 = {isa = PBXGroup; children = (D1E7D2140000000000000010, D1E7D2140000000000000011, D1E7D2140000000000000012, D1E7D2140000000000000013); path = DietDrink; sourceTree = "<group>";};
+		D1E7D2140000000000000007 = {isa = PBXGroup; children = (D1E7D2140000000000000009); name = Products; sourceTree = "<group>";};
+		D1E7D2140000000000000008 = {isa = PBXNativeTarget; buildConfigurationList = D1E7D214000000000000000A; buildPhases = (D1E7D214000000000000000D, D1E7D214000000000000000E, D1E7D214000000000000000F); buildRules = (); dependencies = (); name = DietDrink; productName = DietDrink; productReference = D1E7D2140000000000000009; productType = "com.apple.product-type.application";};
+		D1E7D2140000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DietDrink.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		D1E7D214000000000000000A = {isa = XCConfigurationList; buildConfigurations = (D1E7D214000000000000000B, D1E7D214000000000000000C); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		D1E7D214000000000000000B = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = DietDrink/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.ben24wr5.dietdrink; PRODUCT_NAME = DietDrink; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug;};
+		D1E7D214000000000000000C = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = DietDrink/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.ben24wr5.dietdrink; PRODUCT_NAME = DietDrink; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release;};
+		D1E7D214000000000000000D = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (D1E7D2140000000000000014); runOnlyForDeploymentPostprocessing = 0;};
+		D1E7D214000000000000000E = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		D1E7D214000000000000000F = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (D1E7D2140000000000000015, D1E7D2140000000000000016); runOnlyForDeploymentPostprocessing = 0;};
+		D1E7D2140000000000000010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>";};
+		D1E7D2140000000000000011 = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>";};
+		D1E7D2140000000000000012 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";};
+		D1E7D2140000000000000013 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+		D1E7D2140000000000000014 = {isa = PBXBuildFile; fileRef = D1E7D2140000000000000010;};
+		D1E7D2140000000000000015 = {isa = PBXBuildFile; fileRef = D1E7D2140000000000000011;};
+		D1E7D2140000000000000016 = {isa = PBXBuildFile; fileRef = D1E7D2140000000000000012;};
+	};
+	rootObject = D1E7D2140000000000000001;
+}
