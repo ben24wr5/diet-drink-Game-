@@ -1,6 +1,6 @@
 # Diet Drink
 
-A tapping game for iPhone with an iOS 6 look. Tap the can to drink it. Finish 100 cans to win.
+A tapping game for iPhone, including both iPhone Duo screens, with an iOS 6 look. Tap the can to drink it. Finish 100 cans to win.
 
 - **1 player:** beat the clock.
 - **2 players:** split screen, first to 100 wins.

@@ -7,10 +7,21 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Choose the newest Xcode (iPhone Duo needs the iOS 27.1 SDK)
+        run: |
+          ls -d /Applications/Xcode*.app
+          best=$(for x in /Applications/Xcode*.app; do
+            [ -L "$x" ] && continue
+            echo "$(DEVELOPER_DIR=$x/Contents/Developer xcrun --sdk iphoneos --show-sdk-version) $x"
+          done | grep -vi beta | sort -V | tail -1)
+          echo "Using: $best"
+          sudo xcode-select -s "${best#* }"
+          sdk=${best%% *}
+          [ "$(printf '27.1\n%s\n' "$sdk" | sort -V | head -1)" = 27.1 ] || { echo "::error::iOS SDK $sdk is too old for iPhone Duo"; exit 1; }
       - name: Build the app (unsigned)
         run: |
           xcodebuild -version
@@ -28,6 +39,27 @@ jobs:
         with:
           name: diet-drink-Game-ipa
           path: diet-drink-Game.ipa
+      - name: Open the app in the iPhone Duo simulator
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          xcrun simctl list devicetypes | grep -i duo
+          type=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[]|select(.name|test("Duo"))][0].identifier')
+          runtime=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.platform=="iOS" and .isAvailable)]|last|.identifier')
+          id=$(xcrun simctl create Duo "$type" "$runtime")
+          xcodebuild -project DietDrink.xcodeproj -scheme DietDrink -configuration Debug \
+            -destination "id=$id" -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO -quiet build
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id"
+          xcrun simctl install "$id" simbuild/Build/Products/Debug-iphonesimulator/DietDrink.app
+          xcrun simctl launch "$id" com.ben24wr5.dietdrink
+          sleep 25
+          xcrun simctl io "$id" enumerate | grep -iE 'class|display|port|width|height' | head -40 || true
+          xcrun simctl io "$id" screenshot duo.png
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('duo.png') != ''
+        with:
+          name: iphone-duo-screenshot
+          path: duo.png
       - name: Put the IPA on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
