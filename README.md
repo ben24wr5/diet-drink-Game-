@@ -12,8 +12,8 @@ Every push to `main` builds `diet-drink-Game.ipa` and adds it to the Releases pa
 
 The IPA is **unsigned**, so an iPhone won't install it as it is. Sign it with your own Apple ID using a sideloading tool such as AltStore or Sideloadly. Apps signed with a free Apple ID stop working after 7 days and must be signed again.
 
-## Build it in Xcode
+## Change the game
 
-Open `DietDrink.xcodeproj`, choose your team under Signing & Capabilities, and run it on your iPhone. It needs iOS 15 or later.
+You don't need Xcode or a Mac. Edit `DietDrink/index.html` on GitHub, and a new IPA is built for you. It needs iOS 15 or later.
 
 The whole game is in `DietDrink/index.html`. The Swift code only shows that page.

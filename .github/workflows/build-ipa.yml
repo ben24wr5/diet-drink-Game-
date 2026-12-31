@@ -17,7 +17,7 @@ jobs:
           best=$(for x in /Applications/Xcode*.app; do
             [ -L "$x" ] && continue
             echo "$(DEVELOPER_DIR=$x/Contents/Developer xcrun --sdk iphoneos --show-sdk-version) $x"
-          done | grep -vi beta | sort -V | tail -1)
+          done | grep -viE "beta|candidate" | sort -V | tail -1)
           echo "Using: $best"
           sudo xcode-select -s "${best#* }"
           sdk=${best%% *}
@@ -39,6 +39,13 @@ jobs:
         with:
           name: diet-drink-Game-ipa
           path: diet-drink-Game.ipa
+      - name: Put the IPA on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" diet-drink-Game.ipa --target "$GITHUB_SHA" \
+            --title "Diet Drink 1.0 (build ${{ github.run_number }})" \
+            --notes "Unsigned IPA. It must be signed with an Apple ID before it will install on an iPhone."
       - name: Open the app in the iPhone Duo simulator
         continue-on-error: true
         timeout-minutes: 15
@@ -53,17 +60,10 @@ jobs:
           xcrun simctl install "$id" simbuild/Build/Products/Debug-iphonesimulator/DietDrink.app
           xcrun simctl launch "$id" com.ben24wr5.dietdrink
           sleep 25
-          xcrun simctl io "$id" enumerate | grep -iE 'class|display|port|width|height' | head -40 || true
-          xcrun simctl io "$id" screenshot duo.png
+          xcrun simctl io "$id" screenshot --display=1 duo-closed.png
+          xcrun simctl io "$id" screenshot --display=3 duo-open.png
       - uses: actions/upload-artifact@v4
-        if: hashFiles('duo.png') != ''
+        if: hashFiles('duo-*.png') != ''
         with:
           name: iphone-duo-screenshot
-          path: duo.png
-      - name: Put the IPA on the Releases page
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "v1.0.${{ github.run_number }}" diet-drink-Game.ipa --target "$GITHUB_SHA" \
-            --title "Diet Drink 1.0 (build ${{ github.run_number }})" \
-            --notes "Unsigned IPA. It must be signed with an Apple ID before it will install on an iPhone."
+          path: duo-*.png
