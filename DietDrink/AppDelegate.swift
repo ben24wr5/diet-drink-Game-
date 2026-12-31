@@ -22,7 +22,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
-/// Shows the game (index.html) full screen, inside the safe area.
+/// Shows the game (index.html) full screen, edge to edge. The page keeps its controls clear of the camera itself.
 final class GameViewController: UIViewController {
     private let web: WKWebView = {
         let config = WKWebViewConfiguration()
@@ -30,24 +30,23 @@ final class GameViewController: UIViewController {
         return WKWebView(frame: .zero, configuration: config)
     }()
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    override var prefersStatusBarHidden: Bool { true }
     override var prefersHomeIndicatorAutoHidden: Bool { true }
     // Stops a fast tap near an edge from opening a system gesture.
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(red: 0.40, green: 0.51, blue: 0.65, alpha: 1)
+        view.backgroundColor = UIColor(red: 0.77, green: 0.80, blue: 0.83, alpha: 1)
         web.scrollView.isScrollEnabled = false
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(web)
-        let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
-            web.topAnchor.constraint(equalTo: safe.topAnchor),
-            web.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
-            web.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
-            web.bottomAnchor.constraint(equalTo: safe.bottomAnchor)
+            web.topAnchor.constraint(equalTo: view.topAnchor),
+            web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            web.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
         if let page = Bundle.main.url(forResource: "index", withExtension: "html") {
             web.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
